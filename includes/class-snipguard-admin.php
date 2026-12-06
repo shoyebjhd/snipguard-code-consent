@@ -132,10 +132,12 @@ class SnipGuard_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
 		$raw   = wp_unslash( $_POST );
 		$pos   = in_array( $raw['banner_position'] ?? '', array( 'bottom-left', 'bottom-right' ), true ) ? $raw['banner_position'] : 'bottom-left';
+		$theme = in_array( $raw['banner_theme'] ?? '', array( 'dark-violet', 'midnight-slate', 'clean-light' ), true ) ? $raw['banner_theme'] : 'dark-violet';
 		$clean = array(
 			'enabled'          => ! empty( $raw['enabled'] ) ? 1 : 0,
 			'consent_mode_v2'  => ! empty( $raw['consent_mode_v2'] ) ? 1 : 0,
 			'banner_position'  => $pos,
+			'banner_theme'     => $theme,
 			'banner_heading'   => sanitize_text_field( (string) ( $raw['banner_heading'] ?? '' ) ),
 			'banner_message'   => sanitize_text_field( (string) ( $raw['banner_message'] ?? '' ) ),
 			'btn_accept'       => sanitize_text_field( (string) ( $raw['btn_accept'] ?? 'Accept All' ) ),
@@ -309,8 +311,11 @@ class SnipGuard_Admin {
 						<?php if ( empty( $snippets ) ) : ?>
 							<p class="sg-kpi-sub"><?php esc_html_e( 'No snippets deployed yet. Pick a 1-Click Preset on the left or author your own snippet.', 'snipguard' ); ?></p>
 						<?php else : ?>
+							<div class="sg-search-bar">
+								<input type="search" id="sg-snippet-search" placeholder="<?php esc_attr_e( 'Filter snippets by name, hook, type, or category...', 'snipguard' ); ?>" aria-label="<?php esc_attr_e( 'Filter deployed snippets', 'snipguard' ); ?>">
+							</div>
 							<div class="sg-table-wrap">
-								<table class="sg-table">
+								<table class="sg-table" id="sg-snippet-table">
 									<thead>
 										<tr>
 											<th><?php esc_html_e( 'Snippet', 'snipguard' ); ?></th>
@@ -321,7 +326,7 @@ class SnipGuard_Admin {
 									</thead>
 									<tbody>
 										<?php foreach ( $snippets as $sid => $row ) : ?>
-											<tr>
+											<tr data-sg-row="<?php echo esc_attr( strtolower( $row['name'] . ' ' . $row['type'] . ' ' . $row['location'] . ' ' . $row['category'] ) ); ?>">
 												<td>
 													<strong><?php echo esc_html( $row['name'] ); ?></strong>
 													<div class="sg-kpi-sub"><?php echo ! empty( $row['active'] ) ? esc_html__( 'Active', 'snipguard' ) : esc_html__( 'Paused', 'snipguard' ); ?> · <?php echo esc_html( $row['scope'] ); ?></div>
@@ -379,6 +384,14 @@ class SnipGuard_Admin {
 							<select name="banner_position">
 								<option value="bottom-left" <?php selected( $consent['banner_position'], 'bottom-left' ); ?>><?php esc_html_e( 'Bottom Left Floating Card', 'snipguard' ); ?></option>
 								<option value="bottom-right" <?php selected( $consent['banner_position'], 'bottom-right' ); ?>><?php esc_html_e( 'Bottom Right Floating Card', 'snipguard' ); ?></option>
+							</select>
+						</label>
+						<label>
+							<span><?php esc_html_e( 'Banner Theme Variant', 'snipguard' ); ?></span>
+							<select name="banner_theme">
+								<option value="dark-violet" <?php selected( $consent['banner_theme'] ?? 'dark-violet', 'dark-violet' ); ?>><?php esc_html_e( 'Dark Violet Glass', 'snipguard' ); ?></option>
+								<option value="midnight-slate" <?php selected( $consent['banner_theme'] ?? 'dark-violet', 'midnight-slate' ); ?>><?php esc_html_e( 'Midnight Slate High-Contrast', 'snipguard' ); ?></option>
+								<option value="clean-light" <?php selected( $consent['banner_theme'] ?? 'dark-violet', 'clean-light' ); ?>><?php esc_html_e( 'Clean Light Minimal', 'snipguard' ); ?></option>
 							</select>
 						</label>
 						<label>

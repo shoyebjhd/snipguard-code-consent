@@ -14,3 +14,9 @@
 .sg-btn-save { background: #10b981; color: #052e16; }
 .sg-floating-revisit { position: fixed; bottom: 16px; background: #0f172a; color: #e2e8f0; border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; z-index: 99980; }
 .sg-revisit-btn { background: transparent; border: 1px solid currentColor; border-radius: 6px; padding: 5px 10px; font-size: 0.85em; cursor: pointer; }
+.sg-theme-midnight-slate { background: #020617; border-color: rgba(148, 163, 184, 0.35); }
+.sg-theme-clean-light { background: #ffffff; color: #0f172a; border-color: #cbd5e1; box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16); }
+.sg-theme-clean-light .sg-consent-msg { color: #475569; }
+.sg-theme-clean-light .sg-consent-msg a, .sg-theme-clean-light .sg-pref-toggle { color: #4f46e5; }
+.sg-theme-clean-light .sg-btn-sec { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+.sg-theme-clean-light .sg-pref-panel { background: #f8fafc; border: 1px solid #e2e8f0; }

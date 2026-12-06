@@ -165,4 +165,15 @@
       a.click();
     });
   }
+
+  var snipSearch = document.getElementById('sg-snippet-search');
+  if (snipSearch) {
+    snipSearch.addEventListener('input', function () {
+      var q = snipSearch.value.trim().toLowerCase();
+      document.querySelectorAll('#sg-snippet-table tbody tr[data-sg-row]').forEach(function (tr) {
+        var hay = tr.getAttribute('data-sg-row') || '';
+        tr.style.display = (!q || hay.indexOf(q) !== -1) ? '' : 'none';
+      });
+    });
+  }
 })();

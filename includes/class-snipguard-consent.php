@@ -70,10 +70,11 @@ class SnipGuard_Consent {
 	 * Output accessible bottom GDPR/CCPA consent dialog + preferences toggle.
 	 */
 	public static function render_banner() {
-		$cfg = snipguard_get_consent_settings();
-		$pos = ( 'bottom-right' === $cfg['banner_position'] ) ? 'sg-pos-right' : 'sg-pos-left';
+		$cfg   = snipguard_get_consent_settings();
+		$pos   = ( 'bottom-right' === $cfg['banner_position'] ) ? 'sg-pos-right' : 'sg-pos-left';
+		$theme = 'sg-theme-' . sanitize_html_class( (string) ( $cfg['banner_theme'] ?? 'dark-violet' ) );
 		?>
-		<div id="sg-consent-banner" class="sg-consent-banner <?php echo esc_attr( $pos ); ?>" role="dialog" aria-modal="false" aria-label="<?php echo esc_attr( (string) $cfg['banner_heading'] ); ?>" hidden>
+		<div id="sg-consent-banner" class="sg-consent-banner <?php echo esc_attr( $pos . ' ' . $theme ); ?>" role="dialog" aria-modal="false" aria-label="<?php echo esc_attr( (string) $cfg['banner_heading'] ); ?>" hidden>
 			<div class="sg-consent-head">
 				<strong><?php echo esc_html( (string) $cfg['banner_heading'] ); ?></strong>
 				<button type="button" class="sg-pref-toggle" id="sg-customize-toggle"><?php esc_html_e( 'Customize', 'snipguard' ); ?></button>
@@ -96,7 +97,7 @@ class SnipGuard_Consent {
 			</div>
 		</div>
 		<?php if ( ! empty( $cfg['floating_revisit'] ) ) : ?>
-			<button type="button" id="sg-floating-revisit" class="sg-floating-revisit <?php echo esc_attr( $pos ); ?>" data-sg-open-prefs="1" aria-label="<?php esc_attr_e( 'Cookie Preferences', 'snipguard' ); ?>" hidden><?php esc_html_e( 'Cookies', 'snipguard' ); ?></button>
+			<button type="button" id="sg-floating-revisit" class="sg-floating-revisit <?php echo esc_attr( $pos . ' ' . $theme ); ?>" data-sg-open-prefs="1" aria-label="<?php esc_attr_e( 'Cookie Preferences', 'snipguard' ); ?>" hidden><?php esc_html_e( 'Cookies', 'snipguard' ); ?></button>
 		<?php endif; ?>
 		<?php
 	}
