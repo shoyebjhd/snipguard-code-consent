@@ -33,6 +33,7 @@
 .sg-form-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: #334155; }
 .sg-form-grid input, .sg-form-grid select, .sg-form-grid textarea { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13px; width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .sg-form-grid input { font-family: inherit; }
+.sg-form-grid input[type="checkbox"], .sg-form-grid input[type="radio"] { width: auto; flex-shrink: 0; margin: 0; }
 .sg-col-span-2 { grid-column: span 2; }
 @media (max-width: 720px) { .sg-col-span-2 { grid-column: span 1; } }
 .sg-table-wrap { overflow-x: auto; }
