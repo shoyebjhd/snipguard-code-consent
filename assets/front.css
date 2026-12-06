@@ -1,0 +1,16 @@
+.sg-consent-banner { position: fixed; bottom: 18px; width: min(410px, calc(100vw - 28px)); background: #0f172a; color: #f8fafc; border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 14px; padding: 16px 18px; box-shadow: 0 20px 44px rgba(2, 6, 23, 0.45); z-index: 99990; font-family: system-ui, -apple-system, sans-serif; }
+.sg-pos-left { left: 16px; }
+.sg-pos-right { right: 16px; }
+.sg-consent-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 0.96rem; }
+.sg-pref-toggle { background: transparent; border: none; color: #c4b5fd; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; }
+.sg-consent-msg { font-size: 0.83rem; color: #cbd5e1; line-height: 1.5; margin: 0 0 12px; }
+.sg-consent-msg a { color: #c4b5fd; }
+.sg-pref-panel { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; }
+.sg-pref-panel label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.sg-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.sg-btn { border-radius: 8px; padding: 8px 13px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+.sg-btn-pri { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #fff; }
+.sg-btn-sec { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #f8fafc; }
+.sg-btn-save { background: #10b981; color: #052e16; }
+.sg-floating-revisit { position: fixed; bottom: 16px; background: #0f172a; color: #e2e8f0; border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; z-index: 99980; }
+.sg-revisit-btn { background: transparent; border: 1px solid currentColor; border-radius: 6px; padding: 5px 10px; font-size: 0.85em; cursor: pointer; }
