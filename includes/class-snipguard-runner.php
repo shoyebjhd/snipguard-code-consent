@@ -52,6 +52,12 @@ class SnipGuard_Runner {
 		if ( 'logged_in' === $snip['auth'] && ! is_user_logged_in() ) {
 			return false;
 		}
+		if ( 'mobile' === ( $snip['device'] ?? 'all' ) && ! wp_is_mobile() ) {
+			return false;
+		}
+		if ( 'desktop' === ( $snip['device'] ?? 'all' ) && wp_is_mobile() ) {
+			return false;
+		}
 
 		switch ( $snip['scope'] ) {
 			case 'front_page':

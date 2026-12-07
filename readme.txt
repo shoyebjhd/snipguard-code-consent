@@ -4,7 +4,7 @@ Tags: code snippets, header footer, gdpr consent, consent mode, insert headers
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,11 @@ Yes. Enable the lightweight Consent Banner tab to emit default Consent Mode v2 s
 3. Built-in GDPR & Google Consent Mode v2 configuration panel.
 
 == Changelog ==
+
+= 1.2.0 =
+* Added Device Visibility conditional selector (All Devices, Desktop Only, Mobile/Tablet Only).
+* Added Bulk JSON Snippets Importer to migrate snippets between staging and production cleanly.
+* Added studio KPI card hover transitions and zebra table highlight polish.
 
 = 1.1.0 =
 * Added Banner Theme Variants (Dark Violet, Midnight Slate, Clean Light) for GDPR & Consent Mode v2 bar.

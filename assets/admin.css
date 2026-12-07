@@ -10,7 +10,8 @@
 .sg-btn-primary { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #fff; box-shadow: 0 6px 16px rgba(79,70,229,.35); }
 .sg-btn-ghost { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); color: #fff; }
 .sg-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
-.sg-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+.sg-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); transition: transform .15s ease, box-shadow .15s ease; }
+.sg-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15,23,42,.08); }
 .sg-gauge-card { display: flex; align-items: center; gap: 16px; }
 .sg-ring { width: 68px; height: 68px; transform: rotate(-90deg); flex-shrink: 0; }
 .sg-ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 9; }
@@ -53,6 +54,8 @@
 .sg-toast.is-visible { opacity: 1; }
 .sg-search-bar { margin-bottom: 10px; }
 .sg-search-bar input { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 11px; font-size: 13px; box-sizing: border-box; }
+.sg-import-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.sg-import-box textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; box-sizing: border-box; }
 .sg-two-col > *, .sg-panel { min-width: 0; }
 @media (max-width: 782px) {
   .sg-studio { margin: 12px 10px 30px 0; }

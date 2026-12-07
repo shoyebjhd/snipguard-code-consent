@@ -18,6 +18,7 @@ class SnipGuard_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_snipguard_save_snippet', array( __CLASS__, 'ajax_save_snippet' ) );
+		add_action( 'wp_ajax_snipguard_import_json', array( __CLASS__, 'ajax_import_json' ) );
 		add_action( 'wp_ajax_snipguard_toggle_snippet', array( __CLASS__, 'ajax_toggle_snippet' ) );
 		add_action( 'wp_ajax_snipguard_delete_snippet', array( __CLASS__, 'ajax_delete_snippet' ) );
 		add_action( 'wp_ajax_snipguard_save_consent', array( __CLASS__, 'ajax_save_consent' ) );
@@ -88,6 +89,42 @@ class SnipGuard_Admin {
 		$snippets[ $snip['id'] ] = $snip;
 		update_option( SNIPGUARD_OPT_SNIPPETS, $snippets, false );
 		wp_send_json_success( array( 'message' => __( 'Snippet saved.', 'snipguard' ) ) );
+	}
+
+	/**
+	 * AJAX: Import snippets array from JSON export payload cleanly.
+	 */
+	public static function ajax_import_json() {
+		self::guard_ajax();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		$raw_json = (string) wp_unslash( $_POST['payload'] ?? '' );
+		$decoded  = json_decode( $raw_json, true );
+		if ( ! is_array( $decoded ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid JSON payload. Expected an array of snippets.', 'snipguard' ) ), 400 );
+		}
+		$snippets = snipguard_get_snippets();
+		$added    = 0;
+		foreach ( $decoded as $row ) {
+			if ( ! is_array( $row ) || '' === trim( (string) ( $row['code'] ?? '' ) ) ) {
+				continue;
+			}
+			$norm                    = snipguard_normalize_snippet( $row );
+			$snippets[ $norm['id'] ] = $norm;
+			++$added;
+		}
+		if ( 0 === $added ) {
+			wp_send_json_error( array( 'message' => __( 'No valid snippets found inside JSON.', 'snipguard' ) ), 400 );
+		}
+		update_option( SNIPGUARD_OPT_SNIPPETS, $snippets, false );
+		wp_send_json_success(
+			array(
+				'message' => sprintf(
+					/* translators: %d: number of snippets imported. */
+					__( 'Imported %d snippet(s) cleanly.', 'snipguard' ),
+					$added
+				),
+			)
+		);
 	}
 
 	/**
@@ -291,6 +328,14 @@ class SnipGuard_Admin {
 								<span><?php esc_html_e( 'Priority (1–99)', 'snipguard' ); ?></span>
 								<input type="number" name="priority" min="1" max="99" value="20">
 							</label>
+							<label>
+								<span><?php esc_html_e( 'Device Visibility', 'snipguard' ); ?></span>
+								<select name="device">
+									<option value="all"><?php esc_html_e( 'All Devices (Desktop & Mobile)', 'snipguard' ); ?></option>
+									<option value="desktop"><?php esc_html_e( 'Desktop Only', 'snipguard' ); ?></option>
+									<option value="mobile"><?php esc_html_e( 'Mobile & Tablet Only', 'snipguard' ); ?></option>
+								</select>
+							</label>
 							<input type="hidden" name="post_types" value="post,page">
 							<label class="sg-col-span-2">
 								<span><?php esc_html_e( 'Snippet Code*', 'snipguard' ); ?></span>
@@ -307,6 +352,12 @@ class SnipGuard_Admin {
 					<div class="sg-panel">
 						<div class="sg-panel-head">
 							<h2><?php esc_html_e( 'Deployed Snippets', 'snipguard' ); ?></h2>
+							<button type="button" class="sg-btn-sm" id="sg-import-toggle-btn"><?php esc_html_e( 'Import JSON', 'snipguard' ); ?></button>
+						</div>
+						<div id="sg-import-box" class="sg-import-box" hidden>
+							<label for="sg-import-txt"><strong><?php esc_html_e( 'Paste SnipGuard Export JSON Array:', 'snipguard' ); ?></strong></label>
+							<textarea id="sg-import-txt" rows="4" placeholder='[{"name":"Custom Footer Metric","type":"js","location":"wp_footer","category":"essential","code":"console.log(1);"}]'></textarea>
+							<div><button type="button" class="sg-btn-sm" id="sg-import-run-btn"><?php esc_html_e( 'Import Snippets', 'snipguard' ); ?></button></div>
 						</div>
 						<?php if ( empty( $snippets ) ) : ?>
 							<p class="sg-kpi-sub"><?php esc_html_e( 'No snippets deployed yet. Pick a 1-Click Preset on the left or author your own snippet.', 'snipguard' ); ?></p>

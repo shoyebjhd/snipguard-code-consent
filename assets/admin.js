@@ -176,4 +176,22 @@
       });
     });
   }
+
+  var sgImpBtn = document.getElementById('sg-import-toggle-btn');
+  var sgImpBox = document.getElementById('sg-import-box');
+  if (sgImpBtn && sgImpBox) {
+    sgImpBtn.addEventListener('click', function () { sgImpBox.hidden = !sgImpBox.hidden; });
+  }
+  var sgImpRun = document.getElementById('sg-import-run-btn');
+  var sgImpTxt = document.getElementById('sg-import-txt');
+  if (sgImpRun && sgImpTxt) {
+    sgImpRun.addEventListener('click', function () {
+      var payload = sgImpTxt.value.trim();
+      if (!payload) { showToast('Paste valid snippets JSON array.'); return; }
+      postAjax('snipguard_import_json', { payload: payload }, function (res) {
+        showToast((res && res.data && res.data.message) || 'Imported');
+        if (res && res.success) setTimeout(function () { window.location.reload(); }, 450);
+      });
+    });
+  }
 })();

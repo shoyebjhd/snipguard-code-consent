@@ -3,7 +3,7 @@
  * Plugin Name:       SnipGuard
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Lightweight WPCode & HFCM alternative: manage header, body, footer, and content code snippets (HTML meta, CSS, JavaScript, JSON-LD Schema) with URL/post-type conditional rules, admin safe mode, and native Google Consent Mode v2 script gating.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SNIPGUARD_VERSION', '1.1.0' );
+define( 'SNIPGUARD_VERSION', '1.2.0' );
 define( 'SNIPGUARD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SNIPGUARD_URL', plugin_dir_url( __FILE__ ) );
 define( 'SNIPGUARD_BASENAME', plugin_basename( __FILE__ ) );
@@ -90,12 +90,14 @@ function snipguard_normalize_snippet( $row, $sid = '' ) {
 	$allowed_cats      = array( 'essential', 'analytics', 'marketing' );
 	$allowed_scopes    = array( 'sitewide', 'front_page', 'post_types', 'url_match' );
 	$allowed_auth      = array( 'all', 'logged_out', 'logged_in' );
+	$allowed_device    = array( 'all', 'desktop', 'mobile' );
 
 	$type     = in_array( $row['type'] ?? '', $allowed_types, true ) ? $row['type'] : 'html';
 	$location = in_array( $row['location'] ?? '', $allowed_locations, true ) ? $row['location'] : 'wp_head';
 	$category = in_array( $row['category'] ?? '', $allowed_cats, true ) ? $row['category'] : 'essential';
 	$scope    = in_array( $row['scope'] ?? '', $allowed_scopes, true ) ? $row['scope'] : 'sitewide';
 	$auth     = in_array( $row['auth'] ?? '', $allowed_auth, true ) ? $row['auth'] : 'all';
+	$device   = in_array( $row['device'] ?? '', $allowed_device, true ) ? $row['device'] : 'all';
 
 	return array(
 		'id'         => '' !== $sid ? $sid : sanitize_key( (string) ( $row['id'] ?? ( 'sg_' . wp_generate_password( 6, false, false ) ) ) ),
@@ -105,6 +107,7 @@ function snipguard_normalize_snippet( $row, $sid = '' ) {
 		'location'   => $location,
 		'category'   => $category,
 		'scope'      => $scope,
+		'device'     => $device,
 		'post_types' => sanitize_text_field( (string) ( $row['post_types'] ?? 'post,page' ) ),
 		'url_slugs'  => sanitize_text_field( (string) ( $row['url_slugs'] ?? '' ) ),
 		'auth'       => $auth,
