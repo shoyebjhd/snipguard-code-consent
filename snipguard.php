@@ -3,7 +3,7 @@
  * Plugin Name:       SnipGuard
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Lightweight WPCode & HFCM alternative: manage header, body, footer, and content code snippets (HTML meta, CSS, JavaScript, JSON-LD Schema) with URL/post-type conditional rules, admin safe mode, and native Google Consent Mode v2 script gating.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SNIPGUARD_VERSION', '1.2.0' );
+define( 'SNIPGUARD_VERSION', '1.2.1' );
 define( 'SNIPGUARD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SNIPGUARD_URL', plugin_dir_url( __FILE__ ) );
 define( 'SNIPGUARD_BASENAME', plugin_basename( __FILE__ ) );

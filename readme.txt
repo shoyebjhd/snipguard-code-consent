@@ -4,7 +4,7 @@ Tags: code snippets, header footer, gdpr consent, consent mode, insert headers
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Yes. Enable the lightweight Consent Banner tab to emit default Consent Mode v2 s
 3. Built-in GDPR & Google Consent Mode v2 configuration panel.
 
 == Changelog ==
+
+= 1.2.1 =
+* Standardized direct check_ajax_referer verification across AJAX handlers and sanitized ?snipguard_safe=1 query inspection.
 
 = 1.2.0 =
 * Added Device Visibility conditional selector (All Devices, Desktop Only, Mobile/Tablet Only).

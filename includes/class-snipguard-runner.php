@@ -32,7 +32,7 @@ class SnipGuard_Runner {
 	 */
 	public static function is_safe_mode() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Explicit admin diagnostic query flag.
-		return isset( $_GET['snipguard_safe'] ) && '1' === (string) $_GET['snipguard_safe'] && current_user_can( 'manage_options' );
+		return isset( $_GET['snipguard_safe'] ) && '1' === sanitize_key( wp_unslash( $_GET['snipguard_safe'] ) ) && current_user_can( 'manage_options' );
 	}
 
 	/**

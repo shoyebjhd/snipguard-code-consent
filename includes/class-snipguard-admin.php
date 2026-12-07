@@ -62,21 +62,13 @@ class SnipGuard_Admin {
 	}
 
 	/**
-	 * Verify AJAX capability & nonce.
-	 */
-	private static function guard_ajax() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'snipguard' ) ), 403 );
-		}
-		check_ajax_referer( 'snipguard_nonce', 'nonce' );
-	}
-
-	/**
 	 * AJAX: Save/update snippet cleanly.
 	 */
 	public static function ajax_save_snippet() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'snipguard_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'snipguard' ) ), 403 );
+		}
 		$raw      = wp_unslash( $_POST );
 		$sid      = sanitize_key( (string) ( $raw['id'] ?? '' ) );
 		$snippets = snipguard_get_snippets();
@@ -95,8 +87,10 @@ class SnipGuard_Admin {
 	 * AJAX: Import snippets array from JSON export payload cleanly.
 	 */
 	public static function ajax_import_json() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'snipguard_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'snipguard' ) ), 403 );
+		}
 		$raw_json = (string) wp_unslash( $_POST['payload'] ?? '' );
 		$decoded  = json_decode( $raw_json, true );
 		if ( ! is_array( $decoded ) ) {
@@ -131,8 +125,10 @@ class SnipGuard_Admin {
 	 * AJAX: Toggle snippet active state.
 	 */
 	public static function ajax_toggle_snippet() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'snipguard_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'snipguard' ) ), 403 );
+		}
 		$sid      = sanitize_key( (string) wp_unslash( $_POST['id'] ?? '' ) );
 		$snippets = snipguard_get_snippets();
 		if ( ! isset( $snippets[ $sid ] ) ) {
@@ -152,8 +148,10 @@ class SnipGuard_Admin {
 	 * AJAX: Delete snippet by ID.
 	 */
 	public static function ajax_delete_snippet() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'snipguard_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'snipguard' ) ), 403 );
+		}
 		$sid      = sanitize_key( (string) wp_unslash( $_POST['id'] ?? '' ) );
 		$snippets = snipguard_get_snippets();
 		unset( $snippets[ $sid ] );
@@ -165,8 +163,10 @@ class SnipGuard_Admin {
 	 * AJAX: Save Google Consent Mode v2 & Banner configuration.
 	 */
 	public static function ajax_save_consent() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'snipguard_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'snipguard' ) ), 403 );
+		}
 		$raw   = wp_unslash( $_POST );
 		$pos   = in_array( $raw['banner_position'] ?? '', array( 'bottom-left', 'bottom-right' ), true ) ? $raw['banner_position'] : 'bottom-left';
 		$theme = in_array( $raw['banner_theme'] ?? '', array( 'dark-violet', 'midnight-slate', 'clean-light' ), true ) ? $raw['banner_theme'] : 'dark-violet';
