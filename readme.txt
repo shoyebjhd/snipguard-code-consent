@@ -4,7 +4,7 @@ Tags: code snippets, header footer, consent mode, gdpr banner, schema
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Bypass all snippets cleanly while troubleshooting as a logged-in administrator:
 
 `https://yoursite.com/?eosite_svault_safe=1`
 
-Authenticated admin REST routes live under `eosite-svault/v1` (`/save-snippet`, `/toggle-snippet`, `/delete-snippet`, `/toggle-pause`, `/import-json`, `/save-consent`, `/restore-revision`).
+Authenticated admin REST routes live under `eosite-svault/v1` (`/save-snippet`, `/toggle-snippet`, `/delete-snippet`, `/toggle-pause`, `/import-json`, `/bundle`, `/save-consent`, `/restore-revision`).
 
 ### Privacy & External Services
 
@@ -90,6 +90,10 @@ Yes. Enable **Show Floating Revisit "Cookies" Button** in Consent settings or pl
 
 == Changelog ==
 
+= 2.6.0 =
+* Added **Pre-Save Syntax & Tag Balance Validator** in both `POST /eosite-svault/v1/save-snippet` and the Studio Snippet Editor (hard-fails invalid JSON-LD and unclosed/mismatched `<script>`/`<style>` tags with line numbers, plus non-blocking bracket/brace balance warnings).
+* Upgraded JSON portability to full **Snippets + Consent Mode v2 Bundle Export/Import** via `GET/POST /eosite-svault/v1/bundle` with duplicate-ID collision handling (`rename`, `overwrite`, `skip`) and `.json` file download/upload controls.
+
 = 2.5.0 =
 * Added automatic **10-Entry Snippet Revision History & 1-Click Rollback** UI in the Snippets Library backed by `POST /eosite-svault/v1/restore-revision` and clean uninstall cleanup.
 * Expanded WordPress.org technical documentation, FAQs, and verified full WordPress 7.1 + PHP 8.3 Plugin Check compliance.
@@ -103,6 +107,9 @@ Yes. Enable **Show Floating Revisit "Cookies" Button** in Consent settings or pl
 * Hardened HTML snippet output with explicit `wp_kses` tag allowlists and admin safe-mode checks.
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Adds pre-save JSON-LD/tag/bracket validation and full Snippets + Consent Mode v2 bundle export/import with duplicate-ID collision handling.
 
 = 2.5.0 =
 Adds automatic 10-entry Snippet Revision History with 1-click rollback right inside SnipVault Studio and full WordPress 7.1 compatibility.

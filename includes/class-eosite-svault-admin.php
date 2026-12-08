@@ -170,7 +170,7 @@ class Eosite_Svault_Admin {
 			}
 		}
 		$safe_url = add_query_arg( 'eosite_svault_safe', '1', home_url( '/' ) );
-		$json_exp = wp_json_encode( array_values( $snippets ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+		$json_exp = wp_json_encode( Eosite_Svault_Rest::get_bundle_payload(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 		?>
 		<div class="wrap eosite-svault-studio">
 			<div class="eosite-svault-toast" id="eosite-svault-toast" role="status" aria-live="polite"></div>
@@ -397,6 +397,7 @@ class Eosite_Svault_Admin {
 						<label><?php esc_html_e( 'Snippet Code (or HTTPS Script URL for External Script type)', 'eosite-snipvault-snippets' ); ?>
 							<textarea name="code" id="eosite-svault-f-code" rows="8" class="eosite-svault-code-input" required></textarea>
 						</label>
+						<div id="eosite-svault-code-lint" class="eosite-svault-lint-box" role="status" aria-live="polite"></div>
 						<p><button type="submit" class="eosite-svault-btn eosite-svault-btn-primary"><?php esc_html_e( 'Save Snippet', 'eosite-snipvault-snippets' ); ?></button></p>
 					</form>
 				</div>
@@ -453,16 +454,31 @@ class Eosite_Svault_Admin {
 				<div class="eosite-svault-two-col">
 					<div class="eosite-svault-panel">
 						<div class="eosite-svault-panel-head">
-							<h2><?php esc_html_e( 'Export Snippets JSON', 'eosite-snipvault-snippets' ); ?></h2>
-							<button type="button" class="eosite-svault-btn-sm eosite-svault-copy-btn" data-copy-target="eosite-svault-export-pre"><?php esc_html_e( 'Copy JSON', 'eosite-snipvault-snippets' ); ?></button>
+							<h2><?php esc_html_e( 'Export Full Snippets + Consent Bundle', 'eosite-snipvault-snippets' ); ?></h2>
+							<div class="eosite-svault-row-actions">
+								<button type="button" class="eosite-svault-btn-sm" id="eosite-svault-download-bundle-btn"><?php esc_html_e( 'Download Bundle .json', 'eosite-snipvault-snippets' ); ?></button>
+								<button type="button" class="eosite-svault-btn-sm eosite-svault-copy-btn" data-copy-target="eosite-svault-export-pre"><?php esc_html_e( 'Copy JSON', 'eosite-snipvault-snippets' ); ?></button>
+							</div>
 						</div>
 						<pre class="eosite-svault-code-pre" id="eosite-svault-export-pre"><?php echo esc_html( (string) $json_exp ); ?></pre>
 					</div>
 					<div class="eosite-svault-panel">
-						<h2><?php esc_html_e( 'Import Snippets JSON', 'eosite-snipvault-snippets' ); ?></h2>
+						<h2><?php esc_html_e( 'Import Snippets + Consent Bundle', 'eosite-snipvault-snippets' ); ?></h2>
 						<form id="eosite-svault-import-form" class="eosite-svault-form-grid">
-							<textarea name="payload" rows="10" placeholder="[{&quot;name&quot;:&quot;My Tag&quot;,&quot;type&quot;:&quot;html&quot;,&quot;location&quot;:&quot;wp_head&quot;,&quot;code&quot;:&quot;...&quot;}]" required></textarea>
-							<button type="submit" class="eosite-svault-btn eosite-svault-btn-primary"><?php esc_html_e( 'Import JSON Snippets', 'eosite-snipvault-snippets' ); ?></button>
+							<label><?php esc_html_e( 'Upload Bundle .json File (Optional)', 'eosite-snipvault-snippets' ); ?>
+								<input type="file" id="eosite-svault-bundle-file" accept=".json,application/json">
+							</label>
+							<label><?php esc_html_e( 'Duplicate-ID Collision Handling', 'eosite-snipvault-snippets' ); ?>
+								<select name="collision_mode" id="eosite-svault-collision-mode">
+									<option value="rename"><?php esc_html_e( 'Rename Duplicate IDs (Keep Existing)', 'eosite-snipvault-snippets' ); ?></option>
+									<option value="overwrite"><?php esc_html_e( 'Overwrite Matching IDs', 'eosite-snipvault-snippets' ); ?></option>
+									<option value="skip"><?php esc_html_e( 'Skip Duplicate IDs', 'eosite-snipvault-snippets' ); ?></option>
+								</select>
+							</label>
+							<label><?php esc_html_e( 'Bundle JSON Payload', 'eosite-snipvault-snippets' ); ?>
+								<textarea name="payload" id="eosite-svault-bundle-payload" rows="10" placeholder="{&quot;plugin&quot;:&quot;eosite-snipvault-snippets&quot;,&quot;snippets&quot;:[...],&quot;consent&quot;:{...}}" required></textarea>
+							</label>
+							<button type="submit" class="eosite-svault-btn eosite-svault-btn-primary"><?php esc_html_e( 'Import Bundle JSON', 'eosite-snipvault-snippets' ); ?></button>
 						</form>
 					</div>
 				</div>

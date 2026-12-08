@@ -3,20 +3,21 @@
 ![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
-![Release v2.5.0](https://img.shields.io/badge/Release-v2.5.0-6366f1?style=flat-square)
+![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
 
-Zero-bloat header, body & footer snippets manager (JS, external scripts, CSS, HTML meta, JSON-LD) with revision rollback & Google Consent Mode v2.
+Zero-bloat header, body & footer snippets manager with syntax/tag validator, full bundle JSON import/export, revision rollback & Consent Mode v2.
 
-- **Direct WordPress Install ZIP (v2.5.0):** [eosite-snipvault-snippets.zip](https://github.com/shoyebjhd/snipguard-code-consent/releases/latest/download/eosite-snipvault-snippets.zip)
+- **Direct WordPress Install ZIP (v2.6.0):** [eosite-snipvault-snippets.zip](https://github.com/shoyebjhd/snipguard-code-consent/releases/latest/download/eosite-snipvault-snippets.zip)
+- **Try Live in Browser (WordPress Playground):** [Launch Interactive Demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoyebjhd/snipguard-code-consent/main/.wordpress-org/blueprints/blueprint.json)
 - **EOSITE Open-Source Hub & Companion Tools:** [https://eosite.com/open-source/#eosite-snipvault-snippets](https://eosite.com/open-source/#eosite-snipvault-snippets)
 - **Plugin Slug / Text Domain:** `eosite-snipvault-snippets`
 - **Author:** [Abdullah Al Shoyeb](https://eosite.com/about/) (`@abdullahalshoyeb` / `@shoyebjhd`)
 
-## Highlights in v2.5.0
+## Highlights in v2.6.0
 
-- New in v2.5.0: Automatic **10-Entry Snippet Revision History & 1-Click Rollback** UI (`POST /eosite-svault/v1/restore-revision`)
-- Multi-format scoped snippet engine (`html`, `js`, `external_js` async/defer, `css`, `jsonld`) with URL/post-type/auth/device targeting
-- Native Google Consent Mode v2 script gating, Live Interactive GDPR Banner Customizer, Global Panic Pause, and `?eosite_svault_safe=1` safe mode
+- New in v2.6.0: **Pre-Save JSON-LD & Tag Balance Validator** (hard-fails invalid JSON-LD or unclosed `<script>`/`<style>` tags with line numbers)
+- New in v2.6.0: **Full Snippets + Consent Settings Bundle Export/Import** (`GET/POST /eosite-svault/v1/bundle`)
+- Automatic 10-entry Revision History & 1-Click Rollback, Google Consent Mode v2 gating, Global Panic Pause, and `?eosite_svault_safe=1`
 - WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation

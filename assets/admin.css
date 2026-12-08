@@ -60,4 +60,9 @@
 .eosite-svault-prev-btn-pri { padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; background: #4f46e5; color: #fff; }
 .eosite-svault-toast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99999; }
 .eosite-svault-toast.is-visible { opacity: 1; }
+.eosite-svault-lint-box { font-size: 12px; font-weight: 600; border-radius: 8px; padding: 0; }
+.eosite-svault-lint-box:not(:empty) { padding: 8px 12px; border: 1px solid transparent; }
+.eosite-svault-lint-box.is-ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+.eosite-svault-lint-box.is-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.eosite-svault-lint-box.is-err { background: #fff1f2; border-color: #fda4af; color: #be123c; }
 @media (max-width: 782px) { .eosite-svault-two-col, .eosite-svault-kpi-grid, .eosite-svault-checklist { grid-template-columns: 1fr; } .eosite-svault-studio { margin-right: 10px; } .eosite-svault-hero { padding: 18px; } }

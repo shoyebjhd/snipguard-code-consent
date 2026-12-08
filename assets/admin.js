@@ -111,14 +111,130 @@
 		});
 	});
 
+	var lintBox = document.getElementById('eosite-svault-code-lint');
+	var fType = document.getElementById('eosite-svault-f-type');
+	var fCode = document.getElementById('eosite-svault-f-code');
+
+	function validateClientCode(type, code) {
+		var errors = [];
+		var warnings = [];
+		var trimmed = (code || '').trim();
+		if (!trimmed) {
+			return { ok: false, errors: ['Line 1: Code or URL cannot be empty.'], warnings: [] };
+		}
+		if (type === 'external_js') {
+			if (!/^https?:\/\/\S+$/i.test(trimmed)) {
+				errors.push('Line 1: External script must be an HTTP/HTTPS URL.');
+			}
+			return { ok: errors.length === 0, errors: errors, warnings: warnings };
+		}
+		if (type === 'jsonld') {
+			try {
+				JSON.parse(trimmed);
+			} catch (e) {
+				errors.push('JSON-LD syntax error: ' + (e && e.message ? e.message : 'Invalid JSON'));
+			}
+		}
+		['script', 'style'].forEach(function (tag) {
+			var re = new RegExp('<(\/?)' + tag + '\\b[^>]*>', 'gi');
+			var stack = [];
+			var m;
+			while ((m = re.exec(code)) !== null) {
+				var line = code.slice(0, m.index).split('\n').length;
+				if (!m[1]) {
+					stack.push(line);
+				} else if (stack.length === 0) {
+					errors.push('Line ' + line + ': Unexpected closing </' + tag + '> tag.');
+				} else {
+					stack.pop();
+				}
+			}
+			stack.forEach(function (ln) {
+				errors.push('Line ' + ln + ': Unclosed <' + tag + '> tag detected.');
+			});
+		});
+		if (type === 'js' || type === 'css' || type === 'jsonld') {
+			var pairs = { '(': ')', '{': '}', '[': ']' };
+			var closers = { ')': '(', '}': '{', ']': '[' };
+			var bStack = [];
+			var lineNo = 1;
+			var inStr = '';
+			var inLc = false;
+			var inBc = false;
+			for (var i = 0; i < code.length; i++) {
+				var ch = code[i];
+				var nx = i + 1 < code.length ? code[i + 1] : '';
+				if (ch === '\n') { lineNo++; inLc = false; continue; }
+				if (inLc) { continue; }
+				if (inBc) { if (ch === '*' && nx === '/') { inBc = false; i++; } continue; }
+				if (inStr) { if (ch === '\\') { i++; continue; } if (ch === inStr) { inStr = ''; } continue; }
+				if (ch === '/' && nx === '/') { inLc = true; i++; continue; }
+				if (ch === '/' && nx === '*') { inBc = true; i++; continue; }
+				if (ch === '"' || ch === "'" || ch === '`') { inStr = ch; continue; }
+				if (pairs[ch]) {
+					bStack.push({ ch: ch, line: lineNo });
+				} else if (closers[ch]) {
+					if (bStack.length === 0) {
+						warnings.push('Line ' + lineNo + ': Unmatched "' + ch + '".');
+					} else {
+						var top = bStack.pop();
+						if (pairs[top.ch] !== ch) {
+							warnings.push('Line ' + lineNo + ': Expected "' + pairs[top.ch] + '" before "' + ch + '".');
+						}
+					}
+				}
+			}
+			bStack.slice(0, 3).forEach(function (u) {
+				warnings.push('Line ' + u.line + ': Potentially unclosed "' + u.ch + '".');
+			});
+		}
+		return { ok: errors.length === 0, errors: errors, warnings: warnings.slice(0, 3) };
+	}
+
+	function renderLintStatus() {
+		if (!lintBox || !fType || !fCode) {
+			return { ok: true, errors: [], warnings: [] };
+		}
+		var val = validateClientCode(fType.value, fCode.value);
+		lintBox.className = 'eosite-svault-lint-box';
+		if (!fCode.value.trim()) {
+			lintBox.textContent = '';
+			return val;
+		}
+		if (!val.ok) {
+			lintBox.classList.add('is-err');
+			lintBox.textContent = val.errors.join(' ');
+		} else if (val.warnings.length > 0) {
+			lintBox.classList.add('is-warn');
+			lintBox.textContent = 'Warning: ' + val.warnings.join(' ');
+		} else {
+			lintBox.classList.add('is-ok');
+			lintBox.textContent = 'Syntax & tag balance check passed.';
+		}
+		return val;
+	}
+
+	if (fType && fCode) {
+		fType.addEventListener('change', renderLintStatus);
+		fCode.addEventListener('input', renderLintStatus);
+	}
+
 	var form = document.getElementById('eosite-svault-form');
 	if (form) {
 		form.addEventListener('submit', async function (ev) {
 			ev.preventDefault();
+			var precheck = renderLintStatus();
+			if (!precheck.ok) {
+				showToast(precheck.errors[0] || 'Fix syntax errors before saving.');
+				return;
+			}
 			var res = await postRest('save-snippet', formToObj(form));
 			showToast(res.message || 'Saved');
 			if (res.snippet) {
-				setTimeout(function () { window.location.reload(); }, 450);
+				setTimeout(function () { window.location.reload(); }, 600);
+			} else if (lintBox && Array.isArray(res.errors) && res.errors.length > 0) {
+				lintBox.className = 'eosite-svault-lint-box is-err';
+				lintBox.textContent = res.errors.join(' ');
 			}
 		});
 	}
@@ -214,14 +330,56 @@
 		});
 	}
 
+	var dlBundleBtn = document.getElementById('eosite-svault-download-bundle-btn');
+	if (dlBundleBtn && cfg) {
+		dlBundleBtn.addEventListener('click', async function () {
+			dlBundleBtn.disabled = true;
+			try {
+				var res = await fetch(cfg.restRoot + 'bundle', {
+					method: 'GET',
+					headers: { 'X-WP-Nonce': cfg.nonce }
+				});
+				var data = await res.json();
+				var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+				var url = URL.createObjectURL(blob);
+				var a = document.createElement('a');
+				a.href = url;
+				a.download = 'eosite-snipvault-bundle.json';
+				document.body.appendChild(a);
+				a.click();
+				document.body.removeChild(a);
+				URL.revokeObjectURL(url);
+				showToast('Bundle exported.');
+			} finally {
+				dlBundleBtn.disabled = false;
+			}
+		});
+	}
+
+	var bundleFile = document.getElementById('eosite-svault-bundle-file');
+	var bundlePayload = document.getElementById('eosite-svault-bundle-payload');
+	if (bundleFile && bundlePayload) {
+		bundleFile.addEventListener('change', function () {
+			var file = bundleFile.files && bundleFile.files[0];
+			if (!file) {
+				return;
+			}
+			var reader = new FileReader();
+			reader.onload = function (ev) {
+				bundlePayload.value = String((ev && ev.target && ev.target.result) || '');
+			};
+			reader.readAsText(file);
+		});
+	}
+
 	var importForm = document.getElementById('eosite-svault-import-form');
 	if (importForm) {
 		importForm.addEventListener('submit', async function (ev) {
 			ev.preventDefault();
-			var res = await postRest('import-json', formToObj(importForm));
+			var res = await postRest('bundle', formToObj(importForm));
 			showToast(res.message || 'Imported');
-			if (res.imported > 0) {
-				setTimeout(function () { window.location.reload(); }, 500);
+			if (res.imported > 0 || res.consent_updated) {
+				setTimeout(function () { window.location.reload(); }, 550);
 			}
 		});
 	}
