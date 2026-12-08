@@ -1,0 +1,434 @@
+# Copyright (C) 2026 Abdullah Al Shoyeb
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: EOSITE SnipVault – Code Snippets & Consent Mode 2.5.0\n"
+"Report-Msgid-Bugs-To: https://eosite.com/open-source/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: eosite-snipvault-snippets\n"
+
+#: includes/class-eosite-svault-admin.php:35
+msgid "Snippets & Consent"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:46
+msgid "EOSITE SnipVault"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:47
+msgid "SnipVault"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:75
+msgid "Saved cleanly."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:76
+msgid "Copied to clipboard."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:182
+msgid "ZERO-BLOAT SNIPPETS & GOOGLE CONSENT MODE V2"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:185
+msgid "EOSITE SnipVault Studio"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:186
+msgid "Deploy scoped JS, external scripts, CSS, HTML meta, and JSON-LD Schema across conditional URLs and post types—with native Consent Mode v2 script gating and instant panic pause."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:190
+msgid "Resume All Snippets"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:190
+msgid "Global Panic Pause"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:193
+msgid "Open Safe Mode"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:202
+msgid "Snippet Engine State"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:203
+msgid "Paused via Global Panic Switch"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:203
+msgid "Live conditional execution active"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:209
+msgid "Google Consent Mode v2"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:210
+msgid "GDPR Banner & script gating active"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:210
+msgid "Optional banner ready to enable"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:216
+msgid "Admin Safe Recovery"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:217
+msgid "bypasses all snippets cleanly"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:224
+msgid "Active Snippets"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:226
+msgid "Zero frontend overhead when idle"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:229
+msgid "Consent-Gated Scripts"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:231
+msgid "Held until visitor consent signal"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:234
+msgid "GDPR Banner Status"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:235
+msgid "LIVE"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:235
+msgid "OFF"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:239
+msgid "Revisit Shortcode"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:241
+msgid "Embed inside footer or Privacy page"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:245
+msgid "SnipVault Sections"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:246
+msgid "Snippets Library"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:247
+msgid "Add / Edit Snippet"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:248
+msgid "Consent Mode v2 & Live Preview"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:249
+msgid "Import / Export JSON"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:255
+msgid "Managed Snippets"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:256
+msgid "Filter snippets by name or type..."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:261 includes/class-eosite-svault-admin.php:297
+msgid "Snippet Name"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:262
+msgid "Type & Location"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:263
+msgid "Scope & Consent"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:264
+msgid "Actions"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:269
+msgid "No snippets added yet. Open the \"Add / Edit Snippet\" tab to start from a 1-click preset or custom code."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:277
+msgid "Edit"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:278
+msgid "Pause"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:278
+msgid "Activate"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:279
+msgid "Delete"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:290
+msgid "Snippet Revision History & 1-Click Rollback"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:291
+msgid "Last 10 automatic snapshots captured before each snippet edit."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:296
+msgid "Snapshot Time"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:298 includes/class-eosite-svault-admin.php:339
+msgid "Type"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:299
+msgid "Rollback"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:304
+msgid "No revisions stored yet. Editing any existing snippet automatically saves a restorable snapshot here."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:314
+msgid "Restore Revision"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:328
+msgid "Snippet Editor & 1-Click Presets"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:338
+msgid "Snippet Title"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:348
+msgid "Hook Location"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:357
+msgid "Consent Category"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:364
+msgid "Target Scope"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:372
+msgid "Script Load Mode (External JS)"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:379
+msgid "Post Types (comma-separated)"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:380
+msgid "URL Path Substrings (comma-separated)"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:381
+msgid "Visitor State"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:388
+msgid "Device Target"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:396
+msgid "Snippet Active"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:397
+msgid "Snippet Code (or HTTPS Script URL for External Script type)"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:400
+msgid "Save Snippet"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:408
+msgid "GDPR / CCPA Banner & Google Consent Mode v2"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:410
+msgid "Enable Frontend Consent Banner & Script Gating"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:411
+msgid "Emit Google Consent Mode v2 Default/Update Signals"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:412
+msgid "Banner Theme"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:419
+msgid "Banner Position"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:426
+msgid "Banner Heading"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:427
+msgid "Banner Message"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:428
+msgid "Accept Button Label"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:429
+msgid "Essential Only Button Label"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:430
+msgid "Privacy Policy URL"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:431
+msgid "Show Floating Revisit \"Cookies\" Button"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:432
+msgid "Save Consent Settings"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:436
+msgid "Live Consent Banner Preview"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:437
+msgid "Updates instantaneously as you customize theme, copy, and buttons."
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:440 includes/class-eosite-svault-consent.php:82
+msgid "Customize"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:456
+msgid "Export Snippets JSON"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:457
+msgid "Copy JSON"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:462
+msgid "Import Snippets JSON"
+msgstr ""
+
+#: includes/class-eosite-svault-admin.php:465
+msgid "Import JSON Snippets"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:61
+msgid "Manage Cookie Preferences"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:87
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:91
+msgid "Essential (Always Active)"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:92
+msgid "Analytics & Performance"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:93
+msgid "Marketing & Attribution"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:97
+msgid "Save Choices"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:102
+msgid "Cookie Preferences"
+msgstr ""
+
+#: includes/class-eosite-svault-consent.php:102
+msgid "Cookies"
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:70
+msgid "Snippet code or URL cannot be empty."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:94
+msgid "Snippet saved cleanly."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:110
+msgid "Snippet not found."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:119
+msgid "Snippet activated."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:120
+msgid "Snippet paused."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:137
+msgid "Snippet deleted."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:155
+msgid "Global Panic Pause enabled — all frontend snippets suspended."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:156
+msgid "Global Panic Pause disabled — active snippets resumed."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:172
+msgid "Invalid JSON payload. Expected an array of snippets."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:185
+msgid "No valid snippets found inside JSON."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:193
+msgid "Imported %d snippet(s) cleanly."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:223
+msgid "Consent Mode v2 and banner settings saved."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:237
+msgid "Revision not found."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:249
+msgid "Snippet revision restored cleanly."
+msgstr ""
+
+#: includes/class-eosite-svault-rest.php:254
+msgid "Revision ID not found."
+msgstr ""

@@ -1,13 +1,15 @@
 <?php
 /**
- * Uninstall cleanup for SnipGuard.
+ * Uninstall cleanup for EOSITE SnipVault – Code Snippets & Consent Mode.
  *
- * @package SnipGuard
+ * @package EositeSnipvaultSnippets
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-delete_option( 'snipguard_snippets' );
-delete_option( 'snipguard_consent_settings' );
+delete_option( 'eosite_svault_snippets' );
+delete_option( 'eosite_svault_consent' );
+delete_option( 'eosite_svault_global_pause' );
+delete_option( 'eosite_svault_revisions' );

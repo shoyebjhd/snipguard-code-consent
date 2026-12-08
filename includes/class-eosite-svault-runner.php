@@ -1,21 +1,21 @@
 <?php
 /**
- * SnipGuard Frontend Snippet Execution Engine with Safe Mode & Conditional Scoping
+ * SnipVault Frontend Snippet Runner with Safe Mode, Global Pause & Consent Gating.
  *
- * @package SnipGuard
+ * @package EositeSnipvaultSnippets
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class SnipGuard_Runner {
+class Eosite_Svault_Runner {
 
 	/**
-	 * Wire frontend hooks cleanly.
+	 * Wire frontend hooks cleanly unless paused or in admin safe mode.
 	 */
 	public static function init() {
-		if ( is_admin() || self::is_safe_mode() ) {
+		if ( is_admin() || self::is_safe_mode() || self::is_globally_paused() ) {
 			return;
 		}
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_css_snippets' ), 99 );
@@ -26,22 +26,31 @@ class SnipGuard_Runner {
 	}
 
 	/**
-	 * Check whether logged-in administrator requested safe recovery bypass (?snipguard_safe=1).
+	 * Check whether logged-in administrator requested safe recovery bypass (?eosite_svault_safe=1).
 	 *
 	 * @return bool
 	 */
 	public static function is_safe_mode() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Explicit admin diagnostic query flag.
-		return isset( $_GET['snipguard_safe'] ) && '1' === sanitize_key( wp_unslash( $_GET['snipguard_safe'] ) ) && current_user_can( 'manage_options' );
+		return isset( $_GET['eosite_svault_safe'] ) && '1' === sanitize_key( wp_unslash( $_GET['eosite_svault_safe'] ) ) && current_user_can( 'manage_options' );
 	}
 
 	/**
-	 * Check whether a snippet matches active auth, post type, and URL path targets.
+	 * Check whether Global Panic Pause is active.
+	 *
+	 * @return bool
+	 */
+	public static function is_globally_paused() {
+		return (bool) get_option( EOSITE_SVAULT_OPT_PAUSE, 0 );
+	}
+
+	/**
+	 * Check whether a snippet matches active auth, device, post type, and URL path targets.
 	 *
 	 * @param array<string, mixed> $snip Normalized snippet definition.
 	 * @return bool
 	 */
-	private static function matches_context( $snip ) {
+	public static function matches_context( $snip ) {
 		if ( empty( $snip['active'] ) || '' === trim( (string) $snip['code'] ) ) {
 			return false;
 		}
@@ -87,10 +96,10 @@ class SnipGuard_Runner {
 	}
 
 	/**
-	 * Enqueue matching CSS snippets cleanly via wp_add_inline_style (zero raw style tags).
+	 * Enqueue matching CSS snippets cleanly via wp_add_inline_style.
 	 */
 	public static function enqueue_css_snippets() {
-		$snippets = snipguard_get_snippets();
+		$snippets = eosite_svault_get_snippets();
 		$css_buf  = array();
 		foreach ( $snippets as $snip ) {
 			if ( 'css' === $snip['type'] && self::matches_context( $snip ) ) {
@@ -98,27 +107,27 @@ class SnipGuard_Runner {
 			}
 		}
 		if ( ! empty( $css_buf ) ) {
-			wp_register_style( 'snipguard-custom', false, array(), SNIPGUARD_VERSION );
-			wp_enqueue_style( 'snipguard-custom' );
-			wp_add_inline_style( 'snipguard-custom', implode( "\n", $css_buf ) );
+			wp_register_style( 'eosite-svault-custom', false, array(), EOSITE_SVAULT_VERSION );
+			wp_enqueue_style( 'eosite-svault-custom' );
+			wp_add_inline_style( 'eosite-svault-custom', implode( "\n", $css_buf ) );
 		}
 	}
 
 	/**
-	 * Output snippets targeted for a specific WordPress hook location.
+	 * Output snippets targeted for a specific hook location.
 	 *
 	 * @param string $location Target hook location.
 	 */
 	private static function emit_location( $location ) {
-		$snippets = snipguard_get_snippets();
+		$snippets = eosite_svault_get_snippets();
 		usort(
 			$snippets,
-			function ( $a, $b ) {
+			static function ( $a, $b ) {
 				return (int) ( $a['priority'] ?? 20 ) <=> (int) ( $b['priority'] ?? 20 );
 			}
 		);
 
-		$consent_cfg = snipguard_get_consent_settings();
+		$consent_cfg = eosite_svault_get_consent_settings();
 		$gate_active = ! empty( $consent_cfg['enabled'] );
 
 		foreach ( $snippets as $snip ) {
@@ -130,12 +139,12 @@ class SnipGuard_Runner {
 	}
 
 	/**
-	 * Print single JS, JSON-LD, or sanitized HTML snippet safely.
+	 * Print single JS, external JS, JSON-LD, or sanitized HTML snippet safely.
 	 *
 	 * @param array<string, mixed> $snip        Normalized snippet.
 	 * @param bool                 $gate_active Whether Consent Mode gating is enabled.
 	 */
-	private static function emit_single( $snip, $gate_active ) {
+	public static function emit_single( $snip, $gate_active ) {
 		$code = trim( (string) $snip['code'] );
 		if ( '' === $code ) {
 			return;
@@ -145,24 +154,55 @@ class SnipGuard_Runner {
 			wp_print_inline_script_tag(
 				$code,
 				array(
-					'type'       => 'application/ld+json',
-					'data-sg-id' => esc_attr( $snip['id'] ),
+					'type'                  => 'application/ld+json',
+					'data-eosite-svault-id' => esc_attr( $snip['id'] ),
 				)
 			);
 			return;
 		}
 
+		if ( 'external_js' === $snip['type'] ) {
+			$src = esc_url( $code );
+			if ( '' === $src ) {
+				return;
+			}
+			$load_mode = in_array( $snip['load_mode'] ?? '', array( 'defer', 'async', 'sync' ), true ) ? $snip['load_mode'] : 'defer';
+			if ( $gate_active && 'essential' !== $snip['category'] && function_exists( 'wp_print_inline_script_tag' ) ) {
+				$attrs = array(
+					'type'                    => 'text/plain',
+					'data-eosite-svault-id'   => esc_attr( $snip['id'] ),
+					'data-eosite-svault-cat'  => esc_attr( $snip['category'] ),
+					'data-eosite-svault-src'  => $src,
+					'data-eosite-svault-load' => esc_attr( $load_mode ),
+				);
+				wp_print_inline_script_tag( '', $attrs );
+				return;
+			}
+			if ( function_exists( 'wp_print_script_tag' ) ) {
+				$attrs = array(
+					'src'                   => $src,
+					'data-eosite-svault-id' => esc_attr( $snip['id'] ),
+				);
+				if ( 'defer' === $load_mode ) {
+					$attrs['defer'] = true;
+				} elseif ( 'async' === $load_mode ) {
+					$attrs['async'] = true;
+				}
+				wp_print_script_tag( $attrs );
+			}
+			return;
+		}
+
 		if ( 'js' === $snip['type'] && function_exists( 'wp_print_inline_script_tag' ) ) {
-			$attrs = array( 'data-sg-id' => esc_attr( $snip['id'] ) );
+			$attrs = array( 'data-eosite-svault-id' => esc_attr( $snip['id'] ) );
 			if ( $gate_active && 'essential' !== $snip['category'] ) {
-				$attrs['type']        = 'text/plain';
-				$attrs['data-sg-cat'] = esc_attr( $snip['category'] );
+				$attrs['type']                   = 'text/plain';
+				$attrs['data-eosite-svault-cat'] = esc_attr( $snip['category'] );
 			}
 			wp_print_inline_script_tag( $code, $attrs );
 			return;
 		}
 
-		// HTML / Verification tags filtered strictly via safe meta/link/div whitelist.
 		$allowed = array_merge(
 			wp_kses_allowed_html( 'post' ),
 			array(
@@ -186,28 +226,28 @@ class SnipGuard_Runner {
 	}
 
 	/**
-	 * Output `wp_head` snippets.
+	 * Output wp_head snippets.
 	 */
 	public static function render_head() {
 		self::emit_location( 'wp_head' );
 	}
 
 	/**
-	 * Output `wp_body_open` snippets.
+	 * Output wp_body_open snippets.
 	 */
 	public static function render_body_open() {
 		self::emit_location( 'wp_body_open' );
 	}
 
 	/**
-	 * Output `wp_footer` snippets.
+	 * Output wp_footer snippets.
 	 */
 	public static function render_footer() {
 		self::emit_location( 'wp_footer' );
 	}
 
 	/**
-	 * Wrap post content with `before_content` / `after_content` HTML/JSON-LD snippets when matched.
+	 * Wrap singular post content with before_content / after_content snippets.
 	 *
 	 * @param string $content Post content HTML.
 	 * @return string
