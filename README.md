@@ -1,7 +1,7 @@
 # EOSITE SnipVault – Code Snippets & Consent Mode
 
 [![Plugin CI](https://github.com/shoyebjhd/snipguard-code-consent/actions/workflows/ci.yml/badge.svg)](https://github.com/shoyebjhd/snipguard-code-consent/actions/workflows/ci.yml)
-![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
+![WordPress 6.2–7.2](https://img.shields.io/badge/WordPress-6.2%E2%80%937.2-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
 ![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
@@ -19,7 +19,7 @@ Zero-bloat header, body & footer snippets manager with syntax/tag validator, ful
 - Pre-Save JSON-LD & `<script>`/`<style>` Tag Balance Validator + Full Snippets & Consent Bundle JSON Export/Import
 - Automatic 10-entry Revision History & 1-Click Rollback, Google Consent Mode v2 gating, and `?eosite_svault_safe=1`
 - GitHub Actions PHP 7.4–8.3 CI + CORS-safe WordPress Playground (`git:directory`) live demo blueprint
-- WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
+- WordPress 7.2 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation
 
